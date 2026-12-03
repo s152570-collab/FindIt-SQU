@@ -1,3 +1,26 @@
+
+<?php
+session_start();
+require_once "include/config.php";
+
+if (!isset($_SESSION["user_id"])) {
+    header("Location: login.html");
+    exit();
+}
+
+$user_id = $_SESSION["user_id"];
+
+$sql = "SELECT * FROM items WHERE user_id = ?";
+
+$stmt = mysqli_prepare($conn, $sql);
+mysqli_stmt_bind_param($stmt, "i", $user_id);
+mysqli_stmt_execute($stmt);
+
+$result = mysqli_stmt_get_result($stmt);
+$total = mysqli_num_rows($result);
+?>
+
+
 <html>
 
 <head>
@@ -69,34 +92,30 @@
                             <th>Date posted</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>Black smartphone</td>
-                            <td>Found</td>
-                            <td>06 Oct 2026</td>
-                            <td><span class="badge text-bg-success">Active</span></td>
-                            <td><a href="item-details.html">Open</a></td>
-                        </tr>
-                        <tr>
-                            <td>Keys with red Keychain</td>
-                            <td>Found</td>
-                            <td>05 Oct 2026</td>
-                            <td><span class="badge text-bg-success">Active</span></td>
-                            <td><a href="found.html">Open</a></td>
-                        </tr>
+                    
+<tbody>
+    <?php while ($row = mysqli_fetch_assoc($result)) { ?>
+    <tr>
+        <td><?php echo htmlspecialchars($row["name"]); ?></td>
+        <td><?php echo htmlspecialchars($row["type"]); ?></td>
+        <td><?php echo htmlspecialchars($row["date"]); ?></td>
+        <td>
+            <span class="badge text-bg-secondary">
+                <?php echo htmlspecialchars($row["status"]); ?>
+            </span>
+        </td>
+        <td>
+            <a href="edit_item.php?id=<?php echo $row["item_id"]; ?>"
+               class="btn btn-warning btn-sm">Edit</a>
+        </td>
+    </tr>
+    <?php } ?>
+</tbody>
 
-                        <tr>
-                            <td>Red bag</td>
-                            <td>Lost</td>
-                            <td>05 Oct 2026</td>
-                            <td><span class="badge text-bg-success">Active</span></td>
-                            <td><a href="lost.html">Open</a></td>
-                        </tr>
-                    </tbody>
                     <tfoot class="table-group-divider">
                         <tr class="table-light fw-bold">
                             <td colspan="3">Total posts</td>
-                            <td colspan="2">3</td>
+                            <td colspan="2"><?php echo $total; ?></td>
                         </tr>
                     </tfoot>
                 </table>
