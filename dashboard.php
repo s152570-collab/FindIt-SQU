@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 require_once "include/config.php";
@@ -9,6 +8,9 @@ if (!isset($_SESSION["user_id"])) {
 }
 
 $user_id = $_SESSION["user_id"];
+if (empty($_SESSION["csrf_token"])) {
+    $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
+}
 
 $sql = "SELECT * FROM items WHERE user_id = ?";
 
@@ -121,10 +123,28 @@ $total = mysqli_num_rows($result);
                                     </span>
                                 </td>
 
-                                <td>
-                                    <a href="edit_item.php?id=<?php echo (int) $row["item_id"]; ?>"
-                                        class="btn btn-warning btn-sm">Edit</a>
-                                </td>
+                                
+<td>
+    <a href="edit_item.php?id=<?php echo (int) $row["item_id"]; ?>"
+        class="btn btn-warning btn-sm">Edit</a>
+
+    <form action="delete_item.php" method="post"
+        class="d-inline"
+        onsubmit="return confirm('Are you sure you want to delete this item?');">
+
+        <input type="hidden" name="item_id"
+            value="<?php echo (int) $row["item_id"]; ?>">
+
+        <input type="hidden" name="csrf_token"
+            value="<?php echo htmlspecialchars($_SESSION["csrf_token"]); ?>">
+
+        <button type="submit" class="btn btn-danger btn-sm">
+            Delete
+        </button>
+
+    </form>
+</td>
+
                             </tr>
 
                         <?php } ?>
@@ -179,4 +199,3 @@ $total = mysqli_num_rows($result);
 mysqli_stmt_close($stmt);
 mysqli_close($conn);
 ?>
-
