@@ -57,7 +57,12 @@
                     <p class="mb-3">Lost something at SQU? Fill in the form below with as much detail as you can.</p>
                     <p class="mb-3">Fields marked with <span class="text-danger">*</span> are required.</p>
 
-                    <form class="needs-validation" action="https://httpbin.org/get" method="get" novalidate>
+                    <form class="needs-validation"
+      action="add_item.php"
+      method="post"
+      enctype="multipart/form-data"
+      onsubmit="return validateLostForm()"
+      novalidate>
                         <input type="hidden" name="report_type" value="lost">
 
                         <fieldset class="mb-4 bg-white border rounded p-3">
@@ -193,7 +198,7 @@
         </div>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/validation.js"></script>
+    <script src="js/validate_forms.js"></script>
 </body>
 
 </html>
