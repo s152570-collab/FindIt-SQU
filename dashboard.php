@@ -171,7 +171,18 @@ $total = mysqli_num_rows($result);
 
             <a class="btn btn-primary me-2" href="Report-found.html">New post</a>
 
-            <a class="btn btn-outline-secondary" href="login.html">Log out</a>
+            
+<form action="logout.php" method="post" class="d-inline">
+
+    <input type="hidden" name="csrf_token"
+        value="<?php echo htmlspecialchars($_SESSION["csrf_token"]); ?>">
+
+    <button type="submit" class="btn btn-outline-secondary">
+        Log out
+    </button>
+
+</form>
+
 
         </div>
     </main>
