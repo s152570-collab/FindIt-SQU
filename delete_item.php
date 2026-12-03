@@ -8,19 +8,31 @@ if (!isset($_SESSION["user_id"])) {
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $item_id = (int) $_POST["item_id"];
+    if (empty($_SESSION["csrf_token"]) ||
+        !hash_equals($_SESSION["csrf_token"], $_POST["csrf_token"] ?? "")) {
+        exit("Invalid request.");
+    }
+
+    $item_id = (int) ($_POST["item_id"] ?? 0);
     $user_id = $_SESSION["user_id"];
 
-    $sql = "DELETE FROM items 
+    if ($item_id <= 0) {
+        exit("Invalid item.");
+    }
+
+    $sql = "DELETE FROM items
             WHERE item_id = ? AND user_id = ?";
 
     $stmt = mysqli_prepare($conn, $sql);
 
-    mysqli_stmt_bind_param($stmt, "ii", 
+    mysqli_stmt_bind_param($stmt, "ii",
         $item_id, $user_id);
 
     if (mysqli_stmt_execute($stmt)) {
-        header("Location: dashboard.html");
+        mysqli_stmt_close($stmt);
+        mysqli_close($conn);
+
+        header("Location: dashboard.php");
         exit();
     } else {
         echo "Error deleting item.";
@@ -31,3 +43,4 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 mysqli_close($conn);
 ?>
+
