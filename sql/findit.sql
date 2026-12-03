@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 03, 2026 at 04:00 PM
+-- Generation Time: Dec 03, 2026 at 06:00 PM
 -- Server version: 10.11.19-MariaDB
 -- PHP Version: 8.3.37
 
@@ -59,19 +59,23 @@ CREATE TABLE `feedback` (
   `email` varchar(100) NOT NULL,
   `rating` int(11) NOT NULL,
   `comments` text DEFAULT NULL,
-  `date_submitted` datetime DEFAULT current_timestamp()
+  `date_submitted` datetime DEFAULT current_timestamp(),
+  `phone` varchar(20) DEFAULT NULL,
+  `features` varchar(255) DEFAULT NULL,
+  `heard` varchar(50) DEFAULT NULL,
+  `recommend` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `feedback`
 --
 
-INSERT INTO `feedback` (`feedback_id`, `name`, `email`, `rating`, `comments`, `date_submitted`) VALUES
-(1, 'Ahmed Ali', 'ahmed@example.com', 5, 'Very useful website.', '2026-12-03 18:54:44'),
-(2, 'Sara Said', 'sara@example.com', 4, 'Easy to find lost items.', '2026-12-03 18:54:44'),
-(3, 'Mohammed Salim', 'mohammed@example.com', 5, 'I like the search feature.', '2026-12-03 18:54:44'),
-(4, 'Fatma Ahmed', 'fatma@example.com', 4, 'Good website design.', '2026-12-03 18:54:44'),
-(5, 'Ali Hassan', 'ali@example.com', 3, 'More categories would be helpful.', '2026-12-03 18:54:44');
+INSERT INTO `feedback` (`feedback_id`, `name`, `email`, `rating`, `comments`, `date_submitted`, `phone`, `features`, `heard`, `recommend`) VALUES
+(1, 'Ahmed Ali', 'ahmed@example.com', 5, 'Very useful website.', '2026-12-03 18:54:44', NULL, NULL, NULL, NULL),
+(2, 'Sara Said', 'sara@example.com', 4, 'Easy to find lost items.', '2026-12-03 18:54:44', NULL, NULL, NULL, NULL),
+(3, 'Mohammed Salim', 'mohammed@example.com', 5, 'I like the search feature.', '2026-12-03 18:54:44', NULL, NULL, NULL, NULL),
+(4, 'Fatma Ahmed', 'fatma@example.com', 4, 'Good website design.', '2026-12-03 18:54:44', NULL, NULL, NULL, NULL),
+(5, 'Ali Hassan', 'ali@example.com', 3, 'More categories would be helpful.', '2026-12-03 18:54:44', NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
