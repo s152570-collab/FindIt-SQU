@@ -1,34 +1,50 @@
 <?php
 require_once "include/config.php";
+require_once "include/functions.php";
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    header("location: contact.html");
+    exit;
+}
+    $name = clean(isset($_POST["fullname"])? $_POST["fullname"] :"");
+    $email = clean(isset($_POST["email"]) ? $_POST["email"] : "");
+    $subject = clean(isset($_POST["subject"]) ? $_POST["subject"] : "");
+    $message = clean(isset($_POST["message"]) ? $_POST["message"] : "");
 
-    $name = trim($_POST["fullname"] ?? "");
-    $email = trim($_POST["email"] ?? "");
-    $subject = $_POST["subject"] ?? "";
-    $message = trim($_POST["message"] ?? "");
-
+    //collection of errors
+    $errors = array();
     if ($name == "" || $email == "" ||
         $subject == "" || $message == "") {
-        exit("Please complete all required fields.");
+        $errors[] = "Please complete all required fields.";
     }
 
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL) ||
-        !preg_match('/@(student\.)?squ\.edu\.om$/i', $email)) {
-        exit("Please enter a valid SQU email.");
+    if ($email !== "" && (!filter_var($email, FILTER_VALIDATE_EMAIL) ||
+        !preg_match('/@(student\.)?squ\.edu\.om$/i', $email))) {
+        $errors[] = "Please enter a valid SQU email.";
     }
 
     if (strlen($name) > 100 || strlen($email) > 100 ||
         strlen($message) > 5000) {
-        exit("Input is too long.");
+        $errors[]="Input is too long.";
     }
 
     $subjects = ["question", "report-post",
                  "website_issue", "other"];
 
-    if (!in_array($subject, $subjects, true)) {
-        exit("Invalid subject.");
+    if ($subject!==""& !in_array($subject, $subjects, true)) {
+        $errors[] = "Invalid subject.";
     }
+    $pageTitle = "Contact US";
+    include "include/header.php"
+?>
+<div class="container mt-4">
+    <?php
+    if(count($errors)>0){
+        echo '<h1 class="h3 mb-3">We could not send Your message</h1>';
+        showErrors($errors);
+        echo '<a class="btn btn-primary" href="javascript:history.back()">Go back</a>';
+    }else{
+        
 
     $sql = "INSERT INTO contacts
             (name, email, subject, message)
@@ -40,14 +56,26 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $name, $email, $subject, $message);
 
     if (mysqli_stmt_execute($stmt)) {
-        echo "Message sent successfully!";
-        echo '<br><a href="contact.html">Back to Contact Us</a>';
+        echo '<div class="alert alert-success"><strong>Message sent successfully!</strong> Thank you for contacting us.</div>';
+        showRecievedData(array(
+            "Name" => $name,
+            "Email" => $email,
+            "Subject" => $subject,
+            "Message" => $message
+        ));
+        echo '<a class="btn btn-primary me-2" href="contact.html">Back to Contact Us</a>';
+        echo '<a class="btn btn-outline-secondary " href="index.html">Back to Home</a>';
     } else {
-        echo "Unable to send message.";
+        echo '<div class="alert alert-danger"><strong>Error:</strong>  Unable to send message. Please try again later.</div>';
+        echo '<a class="btn btn-primary" href="javascript:history.back()">Go back </a>';
     }
 
     mysqli_stmt_close($stmt);
 }
 
 mysqli_close($conn);
+?>
+
+<?php
+include "include/footer.php";
 ?>
