@@ -26,5 +26,5 @@ include "include/header.php";
 <?php
 
 displayItemsTable($items, true); // the function loops over the array and prints the table (with the action buttons)
-include "includes/footer.php";
+include "include/footer.php";
 ?>
