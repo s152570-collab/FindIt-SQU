@@ -3,11 +3,11 @@
 // show all items from the database
 // Uses class Item, an array of objects and function (displayItemTable)
 
-require_once "includes/config.php";
-require_once "includes/functions.php";
+require_once "include/config.php";
+require_once "include/functions.php";
 
 // SELECT all rows, newest first
-$result = $conn->query("SELECT * FROM items ORDER BY item_date DESC, id DESC");
+$result = $conn->query("SELECT * FROM items ORDER BY date DESC, item_id DESC");
 
 // put every row in an array of item objects
 $items = array();
@@ -16,7 +16,7 @@ while($row = $result->fetch_assoc()){ // fetch_assoc() returns one row as an ass
 }
 
 $pageTitle = "All Items";
-include "includes/header.php";
+include "include/header.php";
 ?>
 <h1 class="h3 mb-3">All lost and found items</h1>
 
