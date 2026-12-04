@@ -314,11 +314,11 @@ function clean($value) {
 
                                     <?php } ?>
 
-                                </td>
-
-                                <td><?php echo clean($row["name"]); ?></td>
-
                                 <td>
+    <a href="item-details.php?id=<?php echo (int) $row["item_id"]; ?>">
+        <?php echo clean($row["name"]); ?>
+    </a>
+</td>
 
                                     <?php if (strtolower($row["type"]) == "lost") { ?>
 
