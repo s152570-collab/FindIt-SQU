@@ -21,12 +21,12 @@ function clean($value){
 function rowToItem($row)
 {
     return new Item(
-        $row["id"],
+        $row["item_id"],
         $row["name"],
         $row["category"],
         $row["type"],
         $row["location"],
-        $row["item_date"],
+        $row["date"],
         $row["image"],
         $row["description"],
         $row["status"]
@@ -73,7 +73,7 @@ function displayItemsTable($items,$showActions=false)
             }
 
             echo '<td>'. e($item->getName()).'</td>';
-            echo '<td>'. e(unfirst($item->getCategory())).'</td>'; // ucfirst() makes the first letter uppercase
+            echo '<td>'. e(ucfirst($item->getCategory())).'</td>'; // ucfirst() makes the first letter uppercase
             echo '<td>'. e($item->getType()).'</td>';
             echo '<td>'. e($item->getLocation()).'</td>';
             echo '<td>'. e($item->getFormattedDate()).'</td>';
