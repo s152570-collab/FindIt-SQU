@@ -176,7 +176,7 @@ function clean($value) {
 
                     <form class="needs-validation card card-body shadow-sm"
                         method="post"
-                        onsubmit="return false;"
+                        action="contact_finder.php"
                         novalidate>
 
                         <h2 class="h4">Contact the reporter</h2>
