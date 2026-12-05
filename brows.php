@@ -4,22 +4,38 @@ require_once "include/config.php";
 function clean($value) {
     return htmlspecialchars((string) $value, ENT_QUOTES, "UTF-8");
 }
+// Read what the user types in the search from
 
 $search = trim($_GET["search"] ?? "");
+$category = trim($_GET["category"] ?? "");
+$type = trim($_GET["type"] ?? "");
 $keyword = "%" . $search . "%";
 
 $sql = "SELECT * FROM items
-        WHERE name LIKE ?
+        WHERE (name LIKE ?
         OR category LIKE ?
         OR location LIKE ?
-        OR description LIKE ?
-        ORDER BY date DESC";
+        OR description LIKE ?)
+        ";
+$types = "ssss";
+$params = array($keyword,$keyword,$keyword,$keyword);
 
-$stmt = mysqli_prepare($conn, $sql);
+if($category !== ""){
+    $sql .=" AND category =?";
+    $types .="s";
+    $params[] = $category;
+}
+if($type === "Lost" || $type === "Found"){
+    $sql .=" AND type =?";
+    $types .="s";
+    $params[] = $type;
+}
 
-mysqli_stmt_bind_param($stmt, "ssss",
-    $keyword, $keyword, $keyword, $keyword);
+$sql .= " ORDER BY date DESC";
 
+// Run the query
+$stmt = mysqli_prepare($conn,$sql);
+mysqli_stmt_bind_param($stmt,$types, ...$params);
 mysqli_stmt_execute($stmt);
 
 $result = mysqli_stmt_get_result($stmt);
@@ -68,14 +84,29 @@ $total = mysqli_num_rows($result);
 
         <p>Search for lost and found items on campus.</p>
 
-        <form action="brows.php" method="get" class="d-flex gap-2 mb-4">
+        <form action="brows.php" method="get" class="d-flex flex-wrap gap-2 mb-4">
 
             <input type="text"
                 name="search"
                 class="form-control"
                 placeholder="Search by name, category or location"
                 value="<?php echo clean($search); ?>">
-
+                <select name = "category" class="form-select w-auto">
+                    <option value = "">All categories</option>
+                    <?php
+                    $cats = array("keys"=> "Keys","bag"=>"Bag or wallet","electronics"=>"Electronics",
+                    "clothing"=>"Clothing","documents"=>"Documents or ID card","other"=>"Other");
+                    foreach($cats as $value => $label){
+                        $sel = ($category === $value) ? " selected": "";
+                        echo '<option value="'.clean($value).'"'.$sel.'>'.clean($label).'</option>';
+                    }
+                    ?>
+</select>
+<select name="type" class="form-select w-auto">
+    <option value="">Lost and found</option>
+    <option value="Lost"<?php if($type ==="Lost") echo" selected"; ?>>Lost</option>
+    <option value="Found"<?php if($type ==="Found") echo" selected"; ?>>Found</option>
+</select>
             <button type="submit" class="btn btn-primary">
                 Search
             </button>
