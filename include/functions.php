@@ -66,7 +66,7 @@ function displayItemsTable($items,$showActions=false)
         echo '<td>'.e($item->getId()).'</td>';
 
         // when the item has a photo, show it. Otherwise, show a dash.
-        if($item->getImage()!==""){
+        if(!empty($item->getImage())){
             echo '<td><img src = "'.e($item->getImage()).'"alt="'.e($item->getName()).'"width="80" height="60" class="img-thumbnail object-fit-cover"></td>';
         }else{
                 echo '<td>-</td>';
@@ -123,7 +123,7 @@ function showReceivedData($pairs)
    <th>Field</th>
    <th>Value</th></tr></thead><tbody>';
    foreach($pairs as $label=>$value){
-    echo '<tr>th scope = "row" class="table-light">'.e($label).'</th><td>'.nl2br(e($value)).'</td></tr>'; // nl2br() converts newlines to <br> so that the browser shows them as line breaks
+    echo '<tr><th scope = "row" class="table-light">'.e($label).'</th><td>'.nl2br(e($value)).'</td></tr>'; // nl2br() converts newlines to <br> so that the browser shows them as line breaks
    }
    echo '</tbody></table></div>';
 }
