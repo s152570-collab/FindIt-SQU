@@ -25,7 +25,9 @@ $user = $stmt->get_result()->fetch_assoc();
 // verfiy password
 $loginOk = ($user && password_verify($password,$user["password"]));
 if($loginOk){
-    $_SESSION['user_id'] = $user['id'];
+    session_regenerate_id(true);
+    $_SESSION['user_id'] = $user['user_id'];
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32))
 }
 $pageTitle = "Login";
 include "include/header.php";
