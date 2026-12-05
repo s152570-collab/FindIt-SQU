@@ -14,7 +14,7 @@ class Item{
     private $image;
     private $description;
     private $status;  // Active or Returned
-    private $userID
+    private $userId;
 
     // Constructor
     public function __construct($id,$name,$category,$type,$location,$date,$image,$description,$status)
@@ -39,7 +39,7 @@ class Item{
     public function getImage(){return $this->image;}
     public function getDescription(){return $this->description;}
     public function getStatus(){return $this->status;}
-    public finction getUserId(){return $this->userId;}
+    public function getUserId(){return $this->userId;}
 
     //Setter methods
     public function setName($name){$this->name = $name;}
