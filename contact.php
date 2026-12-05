@@ -31,7 +31,7 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     $subjects = ["question", "report-post",
                  "website_issue", "other"];
 
-    if ($subject!==""& !in_array($subject, $subjects, true)) {
+    if ($subject!==""&& !in_array($subject, $subjects, true)) {
         $errors[] = "Invalid subject.";
     }
     $pageTitle = "Contact US";
@@ -57,7 +57,7 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 
     if (mysqli_stmt_execute($stmt)) {
         echo '<div class="alert alert-success"><strong>Message sent successfully!</strong> Thank you for contacting us.</div>';
-        showRecievedData(array(
+        showReceivedData(array(
             "Name" => $name,
             "Email" => $email,
             "Subject" => $subject,
