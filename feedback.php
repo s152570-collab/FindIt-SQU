@@ -1,9 +1,13 @@
 
 <?php
 require_once "include/config.php";
+require_once "include/functions.php";
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    header("Location: questionnaire.html");
+    exit;
+}
+// read the values
     $name = trim($_POST["fullname"] ?? "");
     $email = trim($_POST["email"] ?? "");
     $phone = trim($_POST["phone"] ?? "");
@@ -11,49 +15,59 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $comments = trim($_POST["comments"] ?? "");
     $heard = $_POST["heard"] ?? "";
     $recommend = filter_var($_POST["recommend"] ?? "", FILTER_VALIDATE_INT);
-
+//check the values
+$errors = array();
     if ($name == "" || $email == "" || $comments == "") {
-        exit("Please complete all required fields.");
+        $errors[]="Please complete all required fields.";
     }
 
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL) ||
-        !preg_match('/@(student\.)?squ\.edu\.om$/i', $email)) {
-        exit("Please enter a valid SQU email.");
+    if ($email!=="" && (!filter_var($email, FILTER_VALIDATE_EMAIL) ||
+        !preg_match('/@(student\.)?squ\.edu\.om$/i', $email))) {
+       $errors[]="Please enter a valid SQU email.";
     }
 
     if (strlen($name) > 100 || strlen($email) > 100 ||
         mb_strlen($comments) > 500) {
-        exit("Input is too long.");
+        $errors[]="Input is too long.";
     }
 
     if ($phone != "" && !preg_match('/^[0-9]{8}$/', $phone)) {
-        exit("Please enter a valid phone number.");
+        $errors[]="Please enter a valid phone number.";
     }
 
     if ($rating === false || $rating < 1 || $rating > 5) {
-        exit("Please select a valid rating.");
+       $errors[]="Please select a valid rating.";
     }
 
     if ($recommend === false || $recommend < 0 || $recommend > 10) {
-        exit("Invalid recommendation score.");
+        $errors[]="Invalid recommendation score.";
     }
 
-    $selected = $_POST["features"] ?? [];
+    $selected = $_POST["features"] ?? array();
 
-    $allowed = ["browse", "report", "contact", "dashboard"];
+    $allowed = array("browse", "report", "contact", "dashboard");
 
     if (!is_array($selected) || array_diff($selected, $allowed)) {
-        exit("Invalid website features.");
+        $errors[]="Invalid website features.";
+        $selected = array();
     }
 
     $features = implode(", ", array_unique($selected));
 
-    $sources = ["", "friend", "social", "poster", "class", "other"];
+    $sources = array("", "friend", "social", "poster", "class", "other");
 
     if (!in_array($heard, $sources, true)) {
-        exit("Invalid option.");
+        $errors[]="Invalid option.";
     }
-
+    // show page title
+    $pageTitle = "Feddback";
+    include "include/header.php";
+    echo '<div class="container">';
+    if(count($errors)>0){
+        echo '<h1  class="h3 mb-3">We could not save your feedback</h1>';
+        showErrors($errors);
+        echo '<a class="btn btn-primary" href="javascript:history.back()">Go back</a>';
+    }else{
     $sql = "INSERT INTO feedback
             (name, email, phone, rating, comments,
              features, heard, recommend)
@@ -66,14 +80,42 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $comments, $features, $heard, $recommend);
 
     if (mysqli_stmt_execute($stmt)) {
-        echo "Thank you for your feedback!";
-        echo '<br><a href="questionnaire.html">Back to Questionnaire</a>';
-    } else {
-        echo "Unable to save feedback.";
+        echo '<div class="alert alert-success"><strong>Thank you for your feedback!</strong></div>';
+        showReceivedData(array(
+            "Name" => $name,
+            "Email" => $email,
+            "Phone" => ($phone ==="") ? "Not given" : $phone,
+            "Rating (1-5)" => $rating,
+            "Feature used" => ($features ==="") ? "Not given" : $features,
+            "How you heard" => ($heard ==="") ? "Not given" : $heard,
+            "Recommend (0-10)" => $recommend,
+            "Comments" => $comments,
+        ));
+        // select the 5 newest feedback
+        echo '<h1 class="h4 mt-4 mb-3">Latest feedback</h1>';
+        $latest = mysqli_query($conn,"SELECT name,rating,comments FROM feedback ORDER BY feedback_id DESC LIMIT 5");
+        echo '<div class="table-responsive"><table class="table table-bordered table-striped bg-white">';
+        echo '<thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Rating</th>
+            <th>Comments</th>
+        </tr>
+        </thead>
+        <tbody>';
+        while($row = mysqli_fetch_assoc($latest))
+            {
+                echo '<tr><td>'.e($row["name"]).'</td><td>'.e($row["rating"]).' /5 </td><td>'.e($row["comments"]).'</td></tr>';
+            }
+            echo '</tbody></table></div>';
+        echo '<br><a class="btn btn-primary" href="questionnaire.html">Back to Questionnaire</a>';
+    }else{
+        echo '<div class="alert alert-danger">Unable to save feedback. Please type again.</div>';
     }
 
     mysqli_stmt_close($stmt);
 }
-
+echo '</div>';
+include "include/footer.php";
 mysqli_close($conn);
-?>
+
