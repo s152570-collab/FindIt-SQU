@@ -180,10 +180,10 @@ function clean($value) {
                         novalidate>
 
                         <h2 class="h4">Contact the reporter</h2>
+                        <input type="hidden" name="item_id" value="<?php echo (int) $item["item_id"]; ?>">
+<input type="hidden" name="csrf_token" value="<?php echo clean($_SESSION["csrf_token"] ?? ""); ?>">
 
-                        <input type="hidden" name="item_id"
-                            value="<?php echo (int) $item["item_id"]; ?>">
-
+                        
                         <div class="row g-3 mt-1">
 
                             <div class="col-12">
