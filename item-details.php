@@ -258,7 +258,7 @@ function clean($value) {
                             <div class="col-12">
 
                                 <button type="submit"
-                                    class="btn btn-primary" disabled>
+                                    class="btn btn-primary">
                                     Send message
                                 </button>
 
