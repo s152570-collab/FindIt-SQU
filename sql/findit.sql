@@ -6,6 +6,9 @@
 -- Generation Time: Dec 03, 2026 at 06:00 PM
 -- Server version: 10.11.19-MariaDB
 -- PHP Version: 8.3.37
+DROP DATABASE IF EXISTS findit;
+CREATE DATABASE findit CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE findit;
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -150,11 +153,11 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`user_id`, `name`, `email`, `password`) VALUES
-(1, 'Ahmed Ali', 'ahmed@example.com', 'demo123'),
-(2, 'Sara Said', 'sara@example.com', 'demo456'),
-(3, 'Mohammed Salim', 'mohammed@example.com', 'demo789'),
-(4, 'Fatma Ahmed', 'fatma@example.com', 'demo321'),
-(5, 'Ali Hassan', 'ali@example.com', 'demo654');
+(1, 'Ahmed Ali', 'ahmed@example.com', '$2y$12$kV5EmNDPUl//QAly5ViW8eTRyBvqkbDMpyytWqjmLu/xUxALb3fum'),
+(2, 'Sara Said', 'sara@example.com', '$2y$12$kV5EmNDPUl//QAly5ViW8eTRyBvqkbDMpyytWqjmLu/xUxALb3fum'),
+(3, 'Mohammed Salim', 'mohammed@example.com', '$2y$12$kV5EmNDPUl//QAly5ViW8eTRyBvqkbDMpyytWqjmLu/xUxALb3fum'),
+(4, 'Fatma Ahmed', 'fatma@example.com', '$2y$12$kV5EmNDPUl//QAly5ViW8eTRyBvqkbDMpyytWqjmLu/xUxALb3fum'),
+(5, 'Ali Hassan', 'ali@example.com', '$2y$12$kV5EmNDPUl//QAly5ViW8eTRyBvqkbDMpyytWqjmLu/xUxALb3fum');
 
 --
 -- Indexes for dumped tables
